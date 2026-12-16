@@ -27,4 +27,27 @@ public class PetriDish {
         }
         return null;
     }
+
+    public String getLabel() {
+        return label;
+    }
+
+    public int getCount() {
+        return count;
+    }
+
+    public int getTickNumber() {
+        return tickNumber;
+    }
+
+    public int getCapacity() {
+        return slots.length;
+    }
+
+    public void feedAll(int portion) {
+        for (int i = 0; i < count; i++) {
+            slots[i].eat(portion);
+        }
+    }
 }
+
