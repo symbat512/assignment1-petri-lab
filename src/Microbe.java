@@ -85,6 +85,24 @@ public class Microbe {
             energy = 0;
         }
     }
+    public boolean canDivide() {
+        return alive && energy>=80;
+    }
+    public Microbe divide(){
+        if(!canDivide()){
+            return null;
+        }
+        energy/=2;
+        Microbe daughter=new Microbe(name+"-g"+(generation + 1),species,energy,size);
+        daughter.generation=generation + 1;
+        return daughter;
+    }
+    public String toString() {
+        return name + " " + species + " gen " + generation
+                + " | energy " + energy
+                + " | size " + size
+                + " | " + (alive ? "alive" : "dead");
+    }
 }
 
 
