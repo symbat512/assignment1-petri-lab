@@ -48,6 +48,23 @@ public class PetriDish {
         for (int i = 0; i < count; i++) {
             slots[i].eat(portion);
         }
+    } public int tick() {
+        tickNumber++;
+        int before = count;
+        int added = 0;
+
+        for (int i = 0; i < before; i++) {
+            slots[i].live();
+        }
+
+        for (int i = 0; i < before; i++) {
+            Microbe d = slots[i].divide();
+            if (d != null && add(d)) {
+                added++;
+            }
+        }
+
+        return added;
     }
 }
 
