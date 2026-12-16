@@ -42,8 +42,9 @@ public class Microbe {
     public double getSize() {
         return size;
     }
+
     public boolean setName(String name) {
-        if (name==null||name.isBlank()) {
+        if (name == null || name.isBlank()) {
             return false;
         }
         this.name = name;
@@ -57,5 +58,34 @@ public class Microbe {
         }
         return false;
     }
+
+    public int metabolism() {
+        return (int) Math.ceil(size * 3);
+    }
+
+    public boolean eat(int food) {
+        if (!alive || food <= 0) {
+            return false;
+        }
+        if (food > 100 - energy) {
+            energy = 100;
+        } else {
+            energy += food;
+        }
+        return true;
+    }
+
+    public void live() {
+        if (!alive) {
+            return;
+        }
+        energy -= metabolism();
+        if (energy <= 0) {
+            alive = false;
+            energy = 0;
+        }
+    }
+}
+
 
 
