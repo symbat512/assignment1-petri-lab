@@ -85,6 +85,33 @@ public class PetriDish {
         }
         return best;
     }
-
+    public double averageEnergy() {
+        int alive = countAlive();
+        if (alive == 0) {
+            return 0.0;
+        }
+        int sum = 0;
+        for (int i = 0; i < count; i++) {
+            if (slots[i].isAlive()) {
+                sum += slots[i].getEnergy();
+            }
+        }
+        return (double) sum /alive;
+    }
+    public int removeDead() {
+        int next = 0;
+        for (int i = 0; i < count; i++) {
+            if (slots[i].isAlive()) {
+                slots[next] = slots[i];
+                next++;
+            }
+        }
+        for (int i = next; i < count; i++) {
+            slots[i] =null;
+        }
+        int removed = count - next;
+        count = next;
+        return removed;
+    }
 }
 
