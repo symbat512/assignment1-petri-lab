@@ -7,14 +7,55 @@ public class Microbe {
     private boolean alive;
 
     public Microbe(String name, String species, int energy, double size) {
-        this.name=(name==null||name.isBlank())?"microbe": name;
-        this.species=(species==null||species.isBlank())?"unknown": species;
-        this.energy=(0<=energy&&energy<=100)?energy:50;
-        this.size=(0.5<=size&&size<=10.0)?size:1.0;
-        this.generation=1;
-        this.alive=true;
+        this.name = (name == null || name.isBlank()) ? "microbe" : name;
+        this.species = (species == null || species.isBlank()) ? "unknown" : species;
+        this.energy = (0 <= energy && energy <= 100) ? energy : 50;
+        this.size = (0.5 <= size && size <= 10.0) ? size : 1.0;
+        this.generation = 1;
+        this.alive = true;
     }
+
     public Microbe(String name, String species) {
         this(name, species, 50, 1.0);
     }
-}
+
+    public String getName() {
+        return name;
+    }
+
+    public String getSpecies() {
+        return species;
+    }
+
+    public int getEnergy() {
+        return energy;
+    }
+
+    public int getGeneration() {
+        return generation;
+    }
+
+    public boolean isAlive() {
+        return alive;
+    }
+
+    public double getSize() {
+        return size;
+    }
+    public boolean setName(String name) {
+        if (name==null||name.isBlank()) {
+            return false;
+        }
+        this.name = name;
+        return true;
+    }
+
+    public boolean setSize(double size) {
+        if (0.5 <= size && size <= 10.0) {
+            this.size = size;
+            return true;
+        }
+        return false;
+    }
+
+
