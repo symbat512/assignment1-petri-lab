@@ -1,0 +1,30 @@
+public class PetriDish {
+    private final String label;
+    private final Microbe[] slots;
+    private int count;
+    private int tickNumber;
+
+    public PetriDish(String label, int capacity) {
+        this.label = (label == null || label.isBlank()) ? "dish" : label;
+        this.slots = new Microbe[(capacity >= 1 && capacity <= 100) ? capacity : 10];
+        this.count = 0;
+        this.tickNumber = 0;
+    }
+
+    public boolean add(Microbe m) {
+        if (m == null || count == slots.length) {
+            return false;
+        } else {
+            slots[count] = m;
+            count++;
+            return true;
+        }
+    }
+
+    public Microbe get(int index) {
+        if (index < count && index >= 0) {
+            return slots[index];
+        }
+        return null;
+    }
+}
